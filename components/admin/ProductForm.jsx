@@ -10,6 +10,7 @@ import { extractListing, extractSizeChart } from '@/lib/admin/clientExtract';
 import { generateId } from '@/lib/generateId';
 import { formatNGN } from '@/lib/format';
 import { captureUserFacingError } from '@/lib/user-facing-error';
+import { getDiscountPercent } from '@/lib/discounts';
 
 const csv = (arr) => (arr ?? []).join(', ');
 const parseCsv = (str) =>
@@ -90,12 +91,19 @@ export default function ProductForm({ initial }) {
   const [estimatedWeightKg, setEstimatedWeightKg] = useState(initial?.estimated_weight_kg ?? '');
   const [warehouseShippingCny, setWarehouseShippingCny] = useState(initial?.warehouse_shipping_cny ?? 0);
   const [serviceFeeCny, setServiceFeeCny] = useState(initial?.service_fee_cny ?? 0);
+  const [regularPriceInput, setRegularPriceInput] = useState(initial?.price != null ? String(initial.price) : '');
+  const [discountEnabled, setDiscountEnabled] = useState(initial?.discount_enabled === true);
+  const [discountPrice, setDiscountPrice] = useState(initial?.discount_price ?? '');
 
   const [variants, setVariants] = useState(() => buildInitialVariants(initial));
   const [sizeGuides, setSizeGuides] = useState(() => buildInitialSizeGuides(initial));
 
   const [pricing, setPricing] = useState(null);
   const debounceRef = useRef(null);
+  const regularPriceForDiscount = regularPriceInput !== ''
+    ? Number(regularPriceInput)
+    : pricing?.npcSellingPrice ?? initial?.price ?? 0;
+  const discountPercent = getDiscountPercent(regularPriceForDiscount, discountPrice, discountEnabled);
 
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
@@ -371,6 +379,9 @@ export default function ProductForm({ initial }) {
 
     if (!name.trim()) return setError('Give it a name.');
     if (images.length === 0) return setError('Upload at least one product image.');
+    if (discountEnabled && getDiscountPercent(regularPriceForDiscount, discountPrice) <= 0) {
+      return setError('Enter a discount price below the regular price before enabling the discount.');
+    }
 
     const cleanVariants = variants
       .map((v) => {
@@ -441,6 +452,9 @@ export default function ProductForm({ initial }) {
       estimatedWeightKg: Number(estimatedWeightKg) || 0,
       warehouseShippingCny: Number(warehouseShippingCny) || 0,
       serviceFeeCny: Number(serviceFeeCny) || 0,
+      regularPrice: regularPriceInput,
+      discountEnabled,
+      discountPrice,
     };
 
     startTransition(async () => {
@@ -641,8 +655,8 @@ export default function ProductForm({ initial }) {
                       value={v.price}
                       onChange={(e) => updateVariant(i, 'price', e.target.value)}
                       placeholder={
-                        pricing?.npcSellingPrice
-                          ? `Defaults to ₦${pricing.npcSellingPrice.toLocaleString('en-NG')}`
+                        regularPriceForDiscount
+                          ? `Defaults to ₦${regularPriceForDiscount.toLocaleString('en-NG')}`
                           : 'Leave blank to use the product price'
                       }
                       className="w-64 border border-line bg-panel px-3 py-1.5 text-sm text-bone placeholder:text-mute focus:border-bone"
@@ -988,19 +1002,74 @@ export default function ProductForm({ initial }) {
                 </div>
                 <div className="flex justify-between text-lg text-bone">
                   <span>Retail Price</span>
-                  <span>{formatNGN(pricing.npcSellingPrice)}</span>
+                  <span>{formatNGN(regularPriceForDiscount)}</span>
                 </div>
                 <div className="flex justify-between text-fog">
                   <span>Profit</span>
-                  <span>{formatNGN(pricing.expectedProfit)}</span>
+                  <span>{formatNGN(regularPriceForDiscount - pricing.landedCost)}</span>
                 </div>
                 <div className="flex justify-between text-fog">
                   <span>Margin</span>
-                  <span>{(pricing.profitMargin * 100).toFixed(1)}%</span>
+                  <span>{(regularPriceForDiscount > 0 ? ((regularPriceForDiscount - pricing.landedCost) / regularPriceForDiscount) * 100 : 0).toFixed(1)}%</span>
                 </div>
               </div>
             ) : (
               <p className="mt-3 text-sm text-mute">Enter a price and weight to see the calculation.</p>
+            )}
+          </div>
+
+          <div className="border border-line p-5">
+            <div>
+              <label className={labelClass}>Actual / regular price (₦)</label>
+              <input
+                type="number"
+                min="1"
+                step="1"
+                value={regularPriceInput}
+                onChange={(e) => setRegularPriceInput(e.target.value)}
+                className={inputClass}
+                placeholder={pricing?.npcSellingPrice ? `Auto: ${formatNGN(pricing.npcSellingPrice)}` : 'Enter actual price'}
+              />
+              <p className="mt-1 text-xs text-mute">Leave blank to use the calculated retail price.</p>
+            </div>
+            <label className="flex cursor-pointer items-center justify-between gap-4">
+              <span>
+                <span className="block text-sm font-medium text-bone">Discount</span>
+                <span className="mt-1 block text-xs text-mute">Turn a sale price on or off for this product.</span>
+              </span>
+              <input
+                type="checkbox"
+                checked={discountEnabled}
+                onChange={(e) => setDiscountEnabled(e.target.checked)}
+                className="h-5 w-5 accent-black"
+                aria-label="Enable product discount"
+              />
+            </label>
+            {discountEnabled && (
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className={labelClass}>Actual price</label>
+                  <div className="mt-2 border border-line bg-panel px-4 py-2.5 text-sm text-fog">
+                    {regularPriceForDiscount ? formatNGN(regularPriceForDiscount) : 'Set product costs above'}
+                  </div>
+                  <p className="mt-1 text-xs text-mute">The discount is calculated against this amount.</p>
+                </div>
+                <div>
+                  <label className={labelClass}>Discount price (₦)</label>
+                  <input
+                    type="number"
+                    min="1"
+                    step="1"
+                    value={discountPrice}
+                    onChange={(e) => setDiscountPrice(e.target.value)}
+                    className={inputClass}
+                    placeholder="Enter sale price"
+                  />
+                  <p className="mt-1 text-xs text-mute">
+                    {discountPercent > 0 ? `${discountPercent}% off` : 'Enter a value below the regular price.'}
+                  </p>
+                </div>
+              </div>
             )}
           </div>
 

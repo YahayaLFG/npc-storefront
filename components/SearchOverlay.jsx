@@ -85,7 +85,10 @@ export default function SearchOverlay({ open, onClose }) {
                   {product.category}
                 </span>
                 <h3 className="text-sm text-bone">{product.name}</h3>
-                <span className="font-body text-sm font-semibold tracking-normal text-fog">{formatNGN(product.price)}</span>
+                <span className="flex flex-wrap items-baseline gap-2 font-body text-sm font-semibold tracking-normal text-fog">
+                  {formatNGN(product.priceRange?.min ?? (product.discountEnabled ? product.discountPrice : product.price))}
+                  {product.discountEnabled && <del className="text-xs font-normal text-mute">{formatNGN(product.priceRange?.regularMin ?? product.price)}</del>}
+                </span>
               </div>
             </a>
           ))}

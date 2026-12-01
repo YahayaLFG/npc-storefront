@@ -21,6 +21,11 @@ export default function ProductCard({ product, index = 0 }) {
             {product.isNewArrival ? 'New' : 'Featured'}
           </span>
         )}
+        {product.discountEnabled && product.discountPercent > 0 && (
+          <span className="absolute right-3 top-3 bg-white px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-ink">
+            {product.discountPercent}% off
+          </span>
+        )}
       </div>
 
       <div className="mt-4 flex flex-col gap-1">
@@ -31,13 +36,13 @@ export default function ProductCard({ product, index = 0 }) {
         <h3 className="font-display text-base font-semibold leading-snug tracking-tight text-ink md:text-lg">
           {product.name}
         </h3>
-        <span className="font-body text-sm font-semibold tracking-normal text-ink">
-          {pricesDiffer ? (
-            <>
-              From <CurrencyPrice amountNgn={range.min} />
-            </>
-          ) : (
-            <CurrencyPrice amountNgn={range ? range.min : product.price} />
+        <span className="flex flex-wrap items-baseline gap-x-2 font-body text-sm font-semibold tracking-normal text-ink">
+          {pricesDiffer && <span>From</span>}
+          <CurrencyPrice amountNgn={range ? range.min : product.discountEnabled ? product.discountPrice : product.price} />
+          {product.discountEnabled && (
+            <del className="text-xs font-normal text-ink-fog">
+              <CurrencyPrice amountNgn={range?.regularMin ?? product.price} />
+            </del>
           )}
         </span>
       </div>

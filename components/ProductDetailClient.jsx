@@ -37,7 +37,9 @@ export default function ProductDetailClient({ product }) {
 
   // Authoritative price for the selected variant — falls back to the
   // product's base price only when this variant has no override.
-  const unitPrice = currentVariant?.price ?? product.price;
+  const regularUnitPrice = currentVariant?.price ?? product.price;
+  const unitPrice = currentVariant?.salePrice ?? regularUnitPrice;
+  const isDiscounted = product.discountEnabled && unitPrice < regularUnitPrice;
   const totalPrice = unitPrice * quantity;
   const gallery = currentVariant?.images?.length
     ? currentVariant.images
@@ -193,7 +195,15 @@ export default function ProductDetailClient({ product }) {
             {product.name}
           </h1>
 
-          <p className="mt-3 font-body text-xl font-semibold tracking-normal text-ink">{formatPrice(unitPrice, currency)}</p>
+          <div className="mt-3 flex flex-wrap items-baseline gap-3">
+            <p className="font-body text-xl font-semibold tracking-normal text-ink">{formatPrice(unitPrice, currency)}</p>
+            {isDiscounted && (
+              <>
+                <del className="font-body text-sm text-ink-fog">{formatPrice(regularUnitPrice, currency)}</del>
+                <span className="font-mono text-xs uppercase tracking-wide text-ink-fog">{product.discountPercent}% off</span>
+              </>
+            )}
+          </div>
 
           <p className="mt-6 max-w-md text-sm leading-relaxed text-ink-fog">{product.description}</p>
 

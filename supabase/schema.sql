@@ -35,6 +35,8 @@ create table if not exists products (
   published boolean not null default true,
 
   price numeric,
+  discount_enabled boolean not null default false,
+  discount_price numeric,
   landed_cost numeric,
   expected_profit numeric,
   profit_margin numeric,
@@ -91,7 +93,7 @@ create or replace view public_products as
 select
   id, slug, name, description, long_description, collection, category, tags,
   variants, size_guide, image, gallery, is_featured, is_new_arrival, price,
-  authenticity_tag, created_at
+  authenticity_tag, created_at, discount_enabled, discount_price
 from products
 where published = true;
 
