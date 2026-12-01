@@ -11,8 +11,9 @@ export default async function CheckoutPage() {
         Review your order
       </h1>
       <p className="mt-4 text-sm text-ink-fog">
+        Estimated order arrival is about 2 weeks. Pick up in Lekki, Lagos, or request delivery.
         Pay for your products first, then freight to Nigeria when your shipment is ready.
-        Collect at Chevron, Lagos after arrival, or request local delivery on WhatsApp at that point.
+        Request delivery on WhatsApp; availability and cost will be confirmed with you.
       </p>
 
       <div className="mt-10">

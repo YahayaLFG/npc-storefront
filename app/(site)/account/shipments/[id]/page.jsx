@@ -91,10 +91,10 @@ export default async function ShipmentDetailPage({ params, searchParams }) {
       </div>
 
       <div className="mb-8 border border-rule bg-canvas-alt p-5 text-sm">
-        <p>Pickup: Chevron, Lagos. Collection details will be confirmed once your items arrive.</p>
-        <p className="mt-2 text-ink-fog">Request local delivery on WhatsApp after arrival. Availability and cost are agreed separately.</p>
+        <p>Pickup is in Lekki, Lagos. We will confirm exact collection details when your order is ready.</p>
+        <p className="mt-2 text-ink-fog">Orders typically arrive in about 2 weeks. Request delivery on WhatsApp; we will confirm availability and any cost.</p>
         {shipment.status === 'delivered' && (
-          <a href={buildWhatsAppLink('Hey NPC, my items have arrived in Nigeria. I would like to request local delivery.')} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-full bg-ink px-5 py-3 text-canvas">Request delivery on WhatsApp</a>
+          <a href={buildWhatsAppLink('Hey NPC, I would like to request delivery for my order in Lekki, Lagos.')} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-full bg-ink px-5 py-3 text-canvas">Request delivery on WhatsApp</a>
         )}
       </div>
 

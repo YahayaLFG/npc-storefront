@@ -9,7 +9,7 @@ const FAQS = [
   },
   {
     q: 'How do I receive my items?',
-    a: 'Once your item reaches our warehouse, it\'s stored free for 7 days, or 30 days if your account has two or more paid orders, while you decide when to ship. Once your items arrive in Nigeria, pickup is at Chevron, Lagos. Exact collection details will be shared when ready. You can request local delivery on WhatsApp after arrival; availability and cost are agreed separately.',
+    a: 'Orders typically arrive in about 2 weeks. You can pick up in Lekki, Lagos, or request delivery on WhatsApp. We will confirm delivery availability and any cost with you. We will share exact pickup details when your order is ready.',
   },
   {
     q: 'How do I pay?',

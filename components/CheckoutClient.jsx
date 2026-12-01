@@ -95,8 +95,8 @@ export default function CheckoutClient() {
   return (
     <div className="space-y-6">
       <div className="border border-rule bg-canvas-alt p-6 text-ink">
-        <p className="text-xs uppercase tracking-wide text-ink-fog">Pickup after arrival</p>
-        <p className="mt-3 text-sm">Collect your items once they arrive in Nigeria. Pickup is at Chevron, Lagos; exact collection details will be shared when ready. If you need local delivery, request it on WhatsApp after arrival; the cost is agreed separately.</p>
+        <p className="text-xs uppercase tracking-wide text-ink-fog">About 2 weeks · Lekki pickup</p>
+        <p className="mt-3 text-sm">Orders typically arrive in about 2 weeks. Pick up in Lekki, Lagos, or request delivery on WhatsApp. We will confirm delivery availability and any cost with you.</p>
       </div>
 
       {/* ITEMS + FEES */}

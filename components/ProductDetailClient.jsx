@@ -348,7 +348,7 @@ export default function ProductDetailClient({ product }) {
                     free for 7 days, or 30 days with two or more paid orders, while you decide when to ship — combine it with other pieces
                     into one shipment any time, and pay shipping separately then.
                   </p>
-                  <p>Collect at Chevron, Lagos after your items arrive in Nigeria. Local delivery can be requested on WhatsApp after arrival, at a separately agreed cost.</p>
+                  <p>Orders typically arrive in about 2 weeks. Pick up in Lekki, Lagos, or request delivery on WhatsApp. We will confirm delivery availability and any cost with you.</p>
                   <p>
                     Track every step from your account under{' '}
                     <Link href="/account/orders" className="text-ink underline underline-offset-2">

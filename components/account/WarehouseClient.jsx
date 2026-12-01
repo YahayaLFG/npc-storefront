@@ -129,7 +129,7 @@ export default function WarehouseClient({ items }) {
         <div>
           <h2 className="font-display text-lg text-ink">In your warehouse</h2>
           <p className="mt-1 text-sm text-ink-fog">
-            Select items to combine into one shipment to Nigeria. Collect at Chevron, Lagos after arrival, or request local delivery on WhatsApp once your items are here.
+            Orders typically arrive in about 2 weeks. Pick up in Lekki, Lagos, or request delivery on WhatsApp once your order is ready.
           </p>
           <div className="mt-5 space-y-3">
             {unshipped.map((item) => (

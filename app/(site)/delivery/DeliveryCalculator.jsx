@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { formatPrice } from '@/lib/currency';
 import { useCurrency } from '@/components/CurrencyContext';
-import { calculatePlanningDelivery, FREIGHT_CONFIG, getEtaLabel } from '@/lib/freight';
+import { calculatePlanningDelivery, FREIGHT_CONFIG } from '@/lib/freight';
 
 export default function DeliveryCalculator() {
   const { currency } = useCurrency();
@@ -54,7 +54,7 @@ export default function DeliveryCalculator() {
         </div>
       )}
 
-      <p className="mt-4 text-xs text-ink-fog">Estimated timeframe: {getEtaLabel()}</p>
+      <p className="mt-4 text-xs text-ink-fog">Estimated order arrival: about 2 weeks. Pickup is in Lekki, Lagos; delivery can be requested on WhatsApp.</p>
     </div>
   );
 }
